@@ -44,6 +44,11 @@ export const rose =
 const logo = '<span class="logo">' + rose + 'Sūrat Yā-Sīn</span>';
 const stamp = '<div class="stamp">' + rose + '</div>';
 const ar = (t) => '<div class="ar" lang="ar" dir="rtl">' + e(t) + '</div>';
+// Āyah-markør som i muṣḥaf: ۝ efterfulgt af arabiske cifre tegnes som en rund ornamenteret ring.
+const hindi = (n) => String(n).replace(/\d/g, (c) => '٠١٢٣٤٥٦٧٨٩'[c]);
+const mark = (n) => '<span class="end">\u06DD' + hindi(n) + '</span>';
+const ayah = (n) =>
+  '<div class="ar" lang="ar" dir="rtl">' + e(AY[n]) + ' ' + mark(n) + '</div>';
 const tag = (t) => '<div class="tag">' + e(t) + '</div>';
 const clockTime = (t) =>
   new Date(t).toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' });
@@ -167,7 +172,14 @@ function words(s, n, isAr, active) {
         : '<span class="' + cl + '">' + e(w) + '</span>';
     })
     .join(' ');
-  return '<div ' + (isAr ? 'class="ar" dir="rtl" lang="ar"' : 'class="da"') + '>' + t + '</div>';
+  return (
+    '<div ' +
+    (isAr ? 'class="ar" dir="rtl" lang="ar"' : 'class="da"') +
+    '>' +
+    t +
+    (isAr ? ' ' + mark(n) : '') +
+    '</div>'
+  );
 }
 function rows(s, active, remote = false) {
   const x = verse(s);
@@ -215,7 +227,7 @@ function solo(s) {
   const n = s.rec || s.read;
   return (
     tag(s.intro ? info(s) : (s.rec ? 'Recitation' : 'Yā-Sīn') + '  ·  Āyah ' + n + ' af 83') +
-    ar(s.intro ? intro[s.intro] : AY[n]) +
+    (s.intro ? ar(intro[s.intro]) : ayah(n)) +
     '<p class="tr">' +
     e(s.intro ? introDA[s.intro] : da(s, n)) +
     '</p>'
@@ -253,7 +265,7 @@ export function rotating(s, now) {
     ['Fra suraen', 58],
   ])
     if (n > 0)
-      slides.push(tag(label + '  ·  Āyah ' + n) + ar(AY[n]) + '<p class="tr">' + e(da(s, n)) + '</p>');
+      slides.push(tag(label + '  ·  Āyah ' + n) + ayah(n) + '<p class="tr">' + e(da(s, n)) + '</p>');
   return slides[Math.floor(Math.max(0, now - s.wait.begin) / 12000) % slides.length];
 }
 function content(s, u) {

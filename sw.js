@@ -1,6 +1,6 @@
 // Samlet, versionsmærket kopi af præsentationen. Ingen ekstern trafik i cachen.
 const prefix='ys2:'+self.registration.scope+':'
-const cacheName=prefix+'3a-islamisk-loeft-1'
+const cacheName=prefix+'3b-islamisk-loeft-2'
 const files=[
   "app.js",
   "apple-touch-icon.png",
@@ -8,6 +8,9 @@ const files=[
   "content.js",
   "design.css",
   "fonts.css",
+  "fonts/amiri-arabic-400-normal.woff2",
+  "fonts/amiri-latin-400-normal.woff2",
+  "fonts/amiri-latin-ext-400-normal.woff2",
   "fonts/inter-latin-ext-wght-normal.woff2",
   "fonts/inter-latin-wght-normal.woff2",
   "fonts/noto-naskh-arabic-arabic-wght-normal.woff2",

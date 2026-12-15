@@ -1998,3 +1998,91 @@ button.token {
     color: inherit;
   }
 }
+
+/* ───────── Samme skrift til āyāt og oversættelse ───────── */
+/* Amiri er en klassisk Naskh, hvis latinske bogstaver er tegnet til at passe til den arabiske skrift. */
+.ar {
+  font-family: Amiri, Naskh, 'Times New Roman', serif;
+}
+#slide .tr,
+#slide .verse .da,
+#rotating .tr,
+.card .tr,
+.phone .da,
+.nextTime {
+  font-family: Amiri, SourceText, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+#slide .tr,
+#rotating .tr {
+  font-size: 1.08em;
+  line-height: 1.45;
+}
+#slide .verse .da {
+  font-size: 1em;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.green #slide .tr {
+  color: #f3ecd9;
+}
+.card .tr,
+.phone .da {
+  font-size: 1.32rem;
+}
+/* Āyah-markøren */
+.ar .end {
+  color: var(--brass);
+  font-size: 0.78em;
+  white-space: nowrap;
+  margin-inline-start: 0.1em;
+}
+.green .ar .end {
+  color: var(--gold);
+}
+/* Muṣḥaf-ramme om de lyse slides: tynd dobbeltlinje med stjerner i hjørnerne */
+.display:not(.green) #stage {
+  background: none;
+  position: relative;
+}
+@media (min-width: 760px) and (min-height: 490px) {
+  .display:not(.green) #stage::before {
+    content: '';
+    position: absolute;
+    inset: 12px calc(var(--pad) * 0.42);
+    pointer-events: none;
+    border: 1px solid #c9a35f70;
+    outline: 1px solid #c9a35f33;
+    outline-offset: 5px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg fill='%23fbf7ec' stroke='%23c9a35f' stroke-width='1'%3E%3Crect x='-5.5' y='-5.5' width='11' height='11'/%3E%3Crect x='-5.5' y='-5.5' width='11' height='11' transform='rotate(45)'/%3E%3Ccircle r='1.6' fill='%23c9a35f' stroke='none'/%3E%3C/g%3E%3C/svg%3E")
+        no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg fill='%23fbf7ec' stroke='%23c9a35f' stroke-width='1'%3E%3Crect x='-5.5' y='-5.5' width='11' height='11'/%3E%3Crect x='-5.5' y='-5.5' width='11' height='11' transform='rotate(45)'/%3E%3Ccircle r='1.6' fill='%23c9a35f' stroke='none'/%3E%3C/g%3E%3C/svg%3E")
+        no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg fill='%23fbf7ec' stroke='%23c9a35f' stroke-width='1'%3E%3Crect x='-5.5' y='-5.5' width='11' height='11'/%3E%3Crect x='-5.5' y='-5.5' width='11' height='11' transform='rotate(45)'/%3E%3Ccircle r='1.6' fill='%23c9a35f' stroke='none'/%3E%3C/g%3E%3C/svg%3E")
+        no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg fill='%23fbf7ec' stroke='%23c9a35f' stroke-width='1'%3E%3Crect x='-5.5' y='-5.5' width='11' height='11'/%3E%3Crect x='-5.5' y='-5.5' width='11' height='11' transform='rotate(45)'/%3E%3Ccircle r='1.6' fill='%23c9a35f' stroke='none'/%3E%3C/g%3E%3C/svg%3E")
+        no-repeat;
+    background-size: 22px 22px;
+    background-position:
+      -11px -11px,
+      calc(100% + 11px) -11px,
+      -11px calc(100% + 11px),
+      calc(100% + 11px) calc(100% + 11px);
+    background-origin: border-box;
+    background-clip: border-box;
+  }
+}
+#slide .tr,
+#rotating .tr,
+#slide .verse .da,
+.card .tr,
+.phone .da {
+  word-spacing: -0.06em;
+}
+#slide .tr,
+#rotating .tr {
+  max-width: 27em;
+  text-wrap: balance;
+}

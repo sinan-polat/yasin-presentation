@@ -2001,8 +2001,9 @@ button.token {
 
 /* ───────── Samme skrift til āyāt og oversættelse ───────── */
 /* Amiri er en klassisk Naskh, hvis latinske bogstaver er tegnet til at passe til den arabiske skrift. */
-.ar {
-  font-family: Amiri, Naskh, 'Times New Roman', serif;
+/* Āyāt beholder Noto Naskh: den giver harakat og waqf-tegn bedst luft på storskærm. */
+.ar .end {
+  font-family: Amiri, Naskh, serif;
 }
 #slide .tr,
 #slide .verse .da,

@@ -1,6 +1,6 @@
 // Samlet, versionsmærket kopi af præsentationen. Ingen ekstern trafik i cachen.
 const prefix='ys2:'+self.registration.scope+':'
-const cacheName=prefix+'3b-islamisk-loeft-2'
+const cacheName=prefix+'3c-islamisk-loeft-3'
 const files=[
   "app.js",
   "apple-touch-icon.png",

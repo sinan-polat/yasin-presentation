@@ -1,4 +1,4 @@
-import { arch } from './ornament.js';
+import { arch, pattern, sky, divider } from './ornament.js';
 import { PARTS, AY, DA, REFL, S, ACTS, ENDS, PAGES } from './content.js';
 import {
   bounds,
@@ -128,8 +128,13 @@ const parts = (s) =>
       '</details>'
     : '') +
   '</div>';
-const home = (s) =>
-  '<div class="home"><header>' +
+const home = (s, u) =>
+  '<div class="home' +
+  (u.still ? ' still' : '') +
+  '">' +
+  pattern +
+  sky +
+  '<header>' +
   logo +
   '<div class="row">' +
   timer +
@@ -269,6 +274,7 @@ function content(s, u) {
         tag('Sūrat Yā-Sīn   /   ' + PARTS[s.p].name) +
         ar(intro[2]) +
         ar(PARTS[s.p].big) +
+        divider +
         '<h1>' +
         e(partName(s.p)) +
         '</h1><p>' +
@@ -276,12 +282,15 @@ function content(s, u) {
         '</p>'
       );
     case 'end':
-      return tag('Afslutningsvers') + ar(ENDS[s.p][0]) + '<p class="tr">' + e(ENDS[s.p][1]) + '</p>';
+      return (
+        tag('Afslutningsvers') + ar(ENDS[s.p][0]) + divider + '<p class="tr">' + e(ENDS[s.p][1]) + '</p>'
+      );
     case 'close':
       return (
         tag('Kaffārat al-majlis') +
         ar('سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ') +
         ar('أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ') +
+        divider +
         '<p class="tr">Ophøjet er Du, o Allah, og al lovprisning tilhører Dig. Jeg vidner, at der ingen gud er undtagen Dig. Jeg beder Dig om tilgivelse og vender om til Dig.</p><small>Berettet af Abū Hurayrah, at-Tirmidhī 3433 og Abū Dāwūd 4858</small>' +
         (s.next.on
           ? '<div class="nextTime">Næste gang · ' +
@@ -294,7 +303,7 @@ function content(s, u) {
     case 'read':
       return solo(s);
     case 'word':
-      return tag('Ord i fokus') + ar(s.word.w) + '<p class="tr">' + e(s.word.m) + '</p>';
+      return tag('Ord i fokus') + ar(s.word.w) + divider + '<p class="tr">' + e(s.word.m) + '</p>';
     case 'dark':
       return rose + '<h1>Taleren uddyber</h1>';
     case 'pause':
@@ -373,7 +382,7 @@ function nav(s, u) {
 }
 export function display(s, u) {
   const mode = stage(s);
-  if (mode === 'home') return home(s);
+  if (mode === 'home') return home(s, u);
   const dim = ['pause', 'wait', 'dark', 'title'].includes(mode);
   return (
     '<div class="display ' +
@@ -381,8 +390,10 @@ export function display(s, u) {
     mode +
     'Mode ' +
     (u.clean ? 'clean' : '') +
+    (u.still ? ' still' : '') +
     '">' +
-    (dim ? stamp : '') +
+    pattern +
+    (dim ? stamp + sky : '') +
     '<header><button class="brand" data-a="open:plan" aria-label="Sūrat Yā-Sīn · Åbn oversigt">' +
     logo +
     '</button><div class="row">' +

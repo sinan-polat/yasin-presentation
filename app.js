@@ -44,6 +44,7 @@ let link,
   suppress = 0,
   wake,
   rotIndex = -1,
+  lastKey = '',
   fitFrame;
 const idState = 'ys2-state';
 function restore() {
@@ -152,6 +153,11 @@ function draw(keep = false) {
     : null;
   if (stage(s) !== 'verse') u.mark = false;
   if (stage(s) === 'home') u.clean = false;
+  // Indgangsanimationer kun ved nyt trin. Baggrundens bevægelse fortsætter uden hop.
+  const key = [stage(s), s.p, s.i, s.rec, s.read, s.intro, s.word?.w].join('|');
+  u.still = key === lastKey;
+  lastKey = key;
+  document.documentElement.style.setProperty('--clock', -(performance.now() / 1000).toFixed(2) + 's');
   app.innerHTML = remote ? phone(s, u) : display(s, u);
   if (keep && $('#app main')) $('#app main').scrollTop = scroll;
   if (focus) app.querySelector('[data-a="' + CSS.escape(focus) + '"]')?.focus({ preventScroll: true });
